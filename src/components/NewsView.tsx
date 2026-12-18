@@ -1,5 +1,5 @@
 import React from 'react';
-import { ArrowRight, CalendarDays, Newspaper } from 'lucide-react';
+import { ArrowRight, Newspaper } from 'lucide-react';
 import { CHANNELS, NEWS_ARTICLES } from '../data/constants';
 
 export const NewsView: React.FC = () => (
@@ -19,20 +19,29 @@ export const NewsView: React.FC = () => (
         </a>
       </div>
 
-      <div className="space-y-4">
-        {NEWS_ARTICLES.map((a) => (
-          <a key={a.href} href={a.href} className="block bg-white rounded-2xl border border-[#1E4334]/10 p-6 sm:p-8 shadow-sm hover:shadow-md transition-shadow group">
-            <div className="flex flex-wrap items-center gap-3 text-xs">
-              <span className="px-2.5 py-1 rounded-full bg-[#50B43C] text-white font-bold">{a.badge}</span>
-              <span className="inline-flex items-center space-x-1 text-[#1E4334]/60"><CalendarDays className="w-3.5 h-3.5" /><span>{a.date}</span></span>
-            </div>
-            <h2 className="mt-4 text-xl sm:text-2xl font-bold leading-snug group-hover:text-[#255240]">{a.title}</h2>
-            <p className="mt-3 text-sm sm:text-base text-[#1E4334]/75 leading-relaxed">{a.summary}</p>
-            <span className="mt-5 inline-flex items-center space-x-1.5 text-sm font-bold text-[#FF6E5A]">
-              <span>기사 읽기</span><ArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
-            </span>
-          </a>
-        ))}
+      <div className="overflow-x-auto rounded-2xl border border-[#1E4334]/10 bg-white shadow-sm">
+        <table className="w-full border-collapse text-left text-sm sm:text-base">
+          <thead>
+            <tr className="bg-[#1E4334] text-white text-xs sm:text-sm">
+              <th className="px-4 sm:px-6 py-3.5 font-bold whitespace-nowrap">날짜</th>
+              <th className="px-4 sm:px-6 py-3.5 font-bold whitespace-nowrap">분류</th>
+              <th className="px-4 sm:px-6 py-3.5 font-bold">제목</th>
+            </tr>
+          </thead>
+          <tbody>
+            {NEWS_ARTICLES.map((a) => (
+              <tr key={a.href} className="border-t border-[#1E4334]/10 hover:bg-[#F2F8EE] transition-colors">
+                <td className="px-4 sm:px-6 py-4 text-[#1E4334]/60 text-xs sm:text-sm whitespace-nowrap align-top">{a.date}</td>
+                <td className="px-4 sm:px-6 py-4 align-top">
+                  <span className="inline-block px-2.5 py-1 rounded-full bg-[#50B43C] text-white text-xs font-bold whitespace-nowrap">{a.badge}</span>
+                </td>
+                <td className="px-4 sm:px-6 py-4 align-top">
+                  <a href={a.href} className="font-bold leading-snug hover:text-[#FF6E5A] hover:underline underline-offset-4">{a.title}</a>
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
       </div>
 
       <p className="text-xs text-[#1E4334]/60 leading-relaxed">
