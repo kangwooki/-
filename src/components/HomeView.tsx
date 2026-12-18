@@ -18,7 +18,7 @@ import {
   FileCheck,
 } from 'lucide-react';
 import { PageTab } from '../types';
-import { BRAND, IMAGES, CORE_SERVICES, SERVICE_TIERS } from '../data/constants';
+import { BRAND, IMAGES, CORE_SERVICES, SERVICE_TIERS, NEWS_ARTICLES, CHANNELS } from '../data/constants';
 import { SafeGardenLogo } from './SafeGardenLogo';
 
 interface HomeViewProps {
@@ -253,7 +253,7 @@ export const HomeView: React.FC<HomeViewProps> = ({ onSelectTab }) => {
                   onClick={() => onSelectTab('consultation')}
                   className="inline-flex items-center space-x-2 px-6 py-3 bg-[#FAF8F5] hover:bg-white text-[#1E4334] font-bold text-sm rounded-lg shadow-sm hover:shadow transition-all"
                 >
-                  <span>내 토지 진단 및 지원혜택 상담받기</span>
+                  <span>내 토지 점검 및 지원혜택 상담받기</span>
                   <ArrowRight className="w-4 h-4 text-[#1E4334]" />
                 </button>
               </div>
@@ -403,7 +403,7 @@ export const HomeView: React.FC<HomeViewProps> = ({ onSelectTab }) => {
               토지와 식물자산을 함께 봅니다.
             </h2>
             <p className="text-base sm:text-lg text-[#1E4334]/80 leading-relaxed font-medium">
-              토지의 조건을 진단하고, 식물을 선택하고, 관리하며<br />
+              토지의 조건을 확인하고, 식물을 선택하고, 관리하며<br />
               필요한 경우 빈집과 주변 환경까지 함께 관리합니다.
             </p>
           </div>
@@ -636,13 +636,13 @@ export const HomeView: React.FC<HomeViewProps> = ({ onSelectTab }) => {
           <div className="mt-10 p-5 rounded-xl bg-[#FAF8F5] border border-[#1E4334]/10 flex flex-col sm:flex-row items-center justify-between gap-4">
             <div className="flex items-center space-x-3 text-xs sm:text-sm text-[#1E4334]">
               <ShieldCheck className="w-5 h-5 text-[#5E856F] shrink-0" />
-              <span>과도한 작업 권유 없이, 현장 진단 결과표를 바탕으로 고객이 직접 선택합니다.</span>
+              <span>과도한 작업 권유 없이, 현장 점검 결과표를 바탕으로 고객이 직접 선택합니다.</span>
             </div>
             <button
               onClick={() => onSelectTab('consultation')}
               className="text-xs font-bold text-[#1E4334] underline underline-offset-4 hover:text-[#5E856F] whitespace-nowrap"
             >
-              내 토지 맞춤 진단 요청하기
+              내 토지 맞춤 점검 요청하기
             </button>
           </div>
 
@@ -669,7 +669,7 @@ export const HomeView: React.FC<HomeViewProps> = ({ onSelectTab }) => {
             </p>
           </div>
 
-          {/* 6단계 구조: 01 분석 → 02 진단 → 03 설계 → 04 식재 → 05 관리 → 06 기록 */}
+          {/* 6단계 구조: 01 분석 → 02 점검 → 03 설계 → 04 식재 → 05 관리 → 06 기록 */}
           <div className="py-4">
             <div className="bg-[#142E24] p-6 sm:p-8 rounded-2xl border border-white/10 shadow-lg space-y-6">
               <div className="flex items-center justify-center space-x-2">
@@ -691,11 +691,11 @@ export const HomeView: React.FC<HomeViewProps> = ({ onSelectTab }) => {
                   </p>
                 </div>
 
-                {/* 02 진단 */}
+                {/* 02 점검 */}
                 <div className="p-4 bg-white/5 rounded-xl border border-white/10 flex flex-col justify-between space-y-2 hover:bg-white/10 transition-colors">
                   <div className="space-y-1">
                     <span className="text-xs font-mono text-[#5E856F] font-bold block">02</span>
-                    <h3 className="text-lg font-bold text-white">진단</h3>
+                    <h3 className="text-lg font-bold text-white">점검</h3>
                   </div>
                   <p className="text-xs text-[#FAF8F5]/75 leading-relaxed">
                     식물의 생육상태와 문제 원인을 확인합니다.
@@ -771,6 +771,45 @@ export const HomeView: React.FC<HomeViewProps> = ({ onSelectTab }) => {
         </div>
       </section>
 
+
+
+      {/* 뉴스·교육 */}
+      <section className="bg-white py-20 lg:py-24 border-b border-[#1E4334]/10">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-10">
+            <div className="space-y-5">
+              <span className="inline-block px-3 py-1 rounded-full bg-[#50B43C] text-white text-xs font-bold">SAFEGARDEN NEWS</span>
+              <h2 className="text-3xl font-bold tracking-tight">식물자산 뉴스</h2>
+              <p className="text-[#1E4334]/80 leading-relaxed">국내외 식물 병해충과 기후 소식을 기준일·출처와 함께 기록합니다.</p>
+              {NEWS_ARTICLES.slice(0,3).map((a) => (
+                <a key={a.href} href={a.href} className="block rounded-xl border border-[#1E4334]/10 bg-[#FAF8F5] p-5 hover:shadow-md transition-shadow group">
+                  <span className="text-xs font-bold text-[#50B43C]">{a.badge} · {a.date}</span>
+                  <span className="block mt-2 font-bold leading-snug group-hover:text-[#255240]">{a.title}</span>
+                </a>
+              ))}
+              <button onClick={() => onSelectTab('news')} className="inline-flex items-center space-x-2 text-sm font-bold underline underline-offset-4 hover:text-[#50B43C]">
+                <span>뉴스 전체 보기</span><ArrowRight className="w-4 h-4" />
+              </button>
+            </div>
+            <div className="space-y-5">
+              <span className="inline-block px-3 py-1 rounded-full bg-[#50B43C] text-white text-xs font-bold">SAFEGARDEN EDUCATION</span>
+              <h2 className="text-3xl font-bold tracking-tight">식물보호 교육</h2>
+              <div className="aspect-video w-full rounded-xl overflow-hidden bg-black shadow-sm">
+                <iframe title="세이프가든 식물병리학 재생목록" src="https://www.youtube.com/embed/videoseries?list=PLXUP5Qde6asQ" className="w-full h-full" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowFullScreen />
+              </div>
+              <button onClick={() => onSelectTab('education')} className="inline-flex items-center space-x-2 text-sm font-bold underline underline-offset-4 hover:text-[#50B43C]">
+                <span>교육 전체 보기</span><ArrowRight className="w-4 h-4" />
+              </button>
+            </div>
+          </div>
+          <div className="flex flex-wrap items-center gap-3 text-sm font-semibold">
+            <a href={CHANNELS.youtube} target="_blank" rel="noreferrer" className="px-4 py-2.5 rounded-lg bg-[#1E4334] text-[#FAF8F5] hover:bg-[#255240]">유튜브 @safegardennews</a>
+            <a href={CHANNELS.instagram} target="_blank" rel="noreferrer" className="px-4 py-2.5 rounded-lg border border-[#1E4334]/20 hover:border-[#1E4334]">인스타그램</a>
+            <a href={CHANNELS.threads} target="_blank" rel="noreferrer" className="px-4 py-2.5 rounded-lg border border-[#1E4334]/20 hover:border-[#1E4334]">스레드</a>
+            <a href={CHANNELS.tally} target="_blank" rel="noreferrer" className="px-4 py-2.5 rounded-lg bg-[#FF6E5A] text-white hover:opacity-90">상담·협업 폼</a>
+          </div>
+        </div>
+      </section>
 
       {/* ━━━━━━━━━━━━━━━━━━━━━━
           SECTION 15: 최종 CTA

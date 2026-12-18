@@ -109,7 +109,7 @@ export const SERVICE_TIERS = [
   {
     type: '기본형',
     title: '토지평가 + 현장조사',
-    desc: '현재 내 토지의 상태와 식생, 접근성을 객관적으로 파악하고 싶은 분을 위한 현장 진단',
+    desc: '현재 내 토지의 상태와 식생, 접근성을 객관적으로 파악하고 싶은 분을 위한 현장 점검',
     points: ['현장 직접 방문 조사', '진입로·토양·일조 분석', '현장 기록 리포트 제공'],
   },
   {
@@ -215,5 +215,25 @@ export const PHILOSOPHY_PRINCIPLES = [
     num: '07',
     title: '모든 관리는 다음 관리를 위해 남깁니다.',
     desc: '일회성 작업으로 끝내지 않고 다음 계절, 다음 해의 지속 가능한 관리를 준비합니다.',
+  },
+];
+
+export const CHANNELS = {
+  youtube: 'https://www.youtube.com/@safegardennews',
+  instagram: 'https://www.instagram.com/safegarden.news/',
+  threads: 'https://www.threads.com/@safegarden.news',
+  tally: 'https://tally.so/r/laADEB',
+  pathologyPlaylist: 'https://www.youtube.com/playlist?list=PLXUP5Qde6asQ',
+  newsPlaylist: 'https://www.youtube.com/playlist?list=PLbPlayC9TWMQ',
+};
+
+// 뉴스 기사 목록 — 새 기사는 public/news/ 에 HTML을 추가하고 여기에 한 줄을 더합니다.
+export const NEWS_ARTICLES = [
+  {
+    date: '2026-12-18',
+    badge: '박과 과실파리',
+    title: '참외·멜론 파리, 그리스까지 왔습니다. 한국은 안전할까요?',
+    summary: '그리스 로도스섬에서 박과 과실파리(Dacus ciliatus)가 2026년 11월 10일 공식 확인됐습니다. 한국은 금지병해충이며 국내 발생은 확인되지 않았습니다.',
+    href: '/news/greece-dacus-2026-12-18.html',
   },
 ];

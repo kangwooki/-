@@ -75,7 +75,7 @@ export const LandAssetView: React.FC<LandAssetViewProps> = ({ onSelectTab }) => 
               {
                 step: '01',
                 title: '토지 (Land)',
-                desc: '위치·접근성, 토양·배수·일조 환경 분석 및 진단',
+                desc: '위치·접근성, 토양·배수·일조 환경 분석 및 점검',
               },
               {
                 step: '02',
@@ -442,7 +442,7 @@ export const LandAssetView: React.FC<LandAssetViewProps> = ({ onSelectTab }) => 
                 </li>
                 <li className="flex items-start space-x-2">
                   <CheckCircle2 className="w-4 h-4 text-[#5E856F] shrink-0 mt-0.5" />
-                  <span>기본 진단부터 출하까지 고객이 필요한 단계만 선택 가능</span>
+                  <span>기본 점검부터 출하까지 고객이 필요한 단계만 선택 가능</span>
                 </li>
               </ul>
             </div>

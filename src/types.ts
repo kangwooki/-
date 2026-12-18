@@ -1,4 +1,4 @@
-export type PageTab = 'home' | 'land-asset' | 'vacant-house' | 'consultation' | 'about' | 'admin';
+export type PageTab = 'home' | 'land-asset' | 'vacant-house' | 'news' | 'education' | 'consultation' | 'about' | 'admin';
 
 export interface ConsultationFormData {
   name: string;

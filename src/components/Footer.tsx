@@ -1,7 +1,7 @@
 import React from 'react';
 import { Mail, Clock, ArrowUpRight, Lock } from 'lucide-react';
 import { PageTab } from '../types';
-import { BRAND } from '../data/constants';
+import { BRAND, CHANNELS } from '../data/constants';
 import { SafeGardenLogo } from './SafeGardenLogo';
 
 interface FooterProps {
@@ -57,6 +57,12 @@ export const Footer: React.FC<FooterProps> = ({ onSelectTab }) => {
               토지와 식물을 지속 가능한 자산으로 관리하는 현장 중심 식물자산 관리 기업입니다.
             </p>
 
+            <div className="flex flex-wrap gap-2 pt-2 text-xs font-semibold">
+              <a href={CHANNELS.youtube} target="_blank" rel="noreferrer" className="px-3 py-1.5 rounded bg-white/5 border border-white/10 hover:bg-white/10">유튜브 @safegardennews</a>
+              <a href={CHANNELS.instagram} target="_blank" rel="noreferrer" className="px-3 py-1.5 rounded bg-white/5 border border-white/10 hover:bg-white/10">인스타그램</a>
+              <a href={CHANNELS.threads} target="_blank" rel="noreferrer" className="px-3 py-1.5 rounded bg-white/5 border border-white/10 hover:bg-white/10">스레드</a>
+              <a href={CHANNELS.tally} target="_blank" rel="noreferrer" className="px-3 py-1.5 rounded bg-[#FF6E5A] text-white hover:opacity-90">상담·협업 폼</a>
+            </div>
             <div className="pt-2 text-xs text-[#5E856F] font-mono">
               관찰 → 기록 → 판단 → 조치 → 확인 → 기록
             </div>
@@ -92,6 +98,18 @@ export const Footer: React.FC<FooterProps> = ({ onSelectTab }) => {
                   className="text-[#FAF8F5]/80 hover:text-white transition-colors flex items-center group"
                 >
                   <span>빈집 서비스</span>
+                  <ArrowUpRight className="w-3.5 h-3.5 opacity-0 group-hover:opacity-100 transition-opacity ml-1 text-[#5E856F]" />
+                </button>
+              </li>
+              <li>
+                <button onClick={() => handleNav('news')} className="text-[#FAF8F5]/80 hover:text-white transition-colors flex items-center group">
+                  <span>뉴스 (식물자산 뉴스)</span>
+                  <ArrowUpRight className="w-3.5 h-3.5 opacity-0 group-hover:opacity-100 transition-opacity ml-1 text-[#5E856F]" />
+                </button>
+              </li>
+              <li>
+                <button onClick={() => handleNav('education')} className="text-[#FAF8F5]/80 hover:text-white transition-colors flex items-center group">
+                  <span>교육 (식물보호 시리즈)</span>
                   <ArrowUpRight className="w-3.5 h-3.5 opacity-0 group-hover:opacity-100 transition-opacity ml-1 text-[#5E856F]" />
                 </button>
               </li>

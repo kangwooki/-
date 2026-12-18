@@ -16,6 +16,8 @@ export const Navbar: React.FC<NavbarProps> = ({ currentTab, onSelectTab }) => {
     { tab: 'home', label: 'HOME' },
     { tab: 'land-asset', label: '토지와 식물자산' },
     { tab: 'vacant-house', label: '빈집 서비스' },
+    { tab: 'news', label: '뉴스' },
+    { tab: 'education', label: '교육' },
     { tab: 'consultation', label: '상담' },
     { tab: 'about', label: '회사소개' },
   ];
@@ -45,7 +47,7 @@ export const Navbar: React.FC<NavbarProps> = ({ currentTab, onSelectTab }) => {
             />
           </button>
 
-          {/* Desktop Navigation - Strictly 5 Items */}
+          {/* Desktop Navigation - News and education included */}
           <nav className="hidden md:flex items-center space-x-1 lg:space-x-2">
             {navItems.map((item) => {
               const isActive = currentTab === item.tab;

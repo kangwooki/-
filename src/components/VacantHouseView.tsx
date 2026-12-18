@@ -162,7 +162,7 @@ export const VacantHouseView: React.FC<VacantHouseViewProps> = ({ onSelectTab })
                 <div>
                   <h3 className="text-2xl font-bold text-white">상태점검</h3>
                   <p className="text-xs text-[#FAF8F5]/70 mt-1">
-                    방치로 인한 건축 손상과 누수를 조기에 차단하는 정밀 진단
+                    방치로 인한 건축 손상과 누수를 조기에 차단하는 정밀 점검
                   </p>
                 </div>
 
@@ -293,7 +293,7 @@ export const VacantHouseView: React.FC<VacantHouseViewProps> = ({ onSelectTab })
 
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
                 {[
-                  { step: '01', title: '현장 확인', desc: '골조, 배관, 지붕 누수 등 건축물 기초 현황 진단' },
+                  { step: '01', title: '현장 확인', desc: '골조, 배관, 지붕 누수 등 건축물 기초 현황 점검' },
                   { step: '02', title: '활용 목적 확인', desc: '임대주택, 농촌민박, 주말 별장 등 고객 의도 파악' },
                   { step: '03', title: '필요한 공사 검토', desc: '과잉 공사를 배제하고 필수 개보수 범위만 산정' },
                   { step: '04', title: '전문업체 연결', desc: '검증된 지역 전문 시공팀 매칭 및 견적 검토' },
@@ -336,7 +336,7 @@ export const VacantHouseView: React.FC<VacantHouseViewProps> = ({ onSelectTab })
                 onClick={() => onSelectTab('consultation')}
                 className="w-full sm:w-auto px-6 py-3 bg-[#1E4334] hover:bg-[#255240] text-[#FAF8F5] text-xs font-semibold rounded-lg shadow-xs transition-all"
               >
-                빈집 진단 상담 신청하기
+                빈집 점검 상담 신청하기
               </button>
             </div>
 

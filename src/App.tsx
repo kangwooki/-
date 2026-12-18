@@ -6,6 +6,8 @@ import { LandAssetView } from './components/LandAssetView';
 import { VacantHouseView } from './components/VacantHouseView';
 import { ConsultationView } from './components/ConsultationView';
 import { AboutView } from './components/AboutView';
+import { NewsView } from './components/NewsView';
+import { EducationView } from './components/EducationView';
 import { AdminView } from './components/AdminView';
 import { PageTab } from './types';
 import { ArrowUp, PhoneCall } from 'lucide-react';
@@ -19,7 +21,7 @@ export default function App() {
   useEffect(() => {
     const handleHashChange = () => {
       const hash = window.location.hash.replace('#', '') as PageTab;
-      if (['home', 'land-asset', 'vacant-house', 'consultation', 'about', 'admin'].includes(hash)) {
+      if (['home', 'land-asset', 'vacant-house', 'news', 'education', 'consultation', 'about', 'admin'].includes(hash)) {
         setCurrentTab(hash);
       }
     };
@@ -61,6 +63,8 @@ export default function App() {
         {currentTab === 'home' && <HomeView onSelectTab={handleSelectTab} />}
         {currentTab === 'land-asset' && <LandAssetView onSelectTab={handleSelectTab} />}
         {currentTab === 'vacant-house' && <VacantHouseView onSelectTab={handleSelectTab} />}
+        {currentTab === 'news' && <NewsView />}
+        {currentTab === 'education' && <EducationView />}
         {currentTab === 'consultation' && <ConsultationView />}
         {currentTab === 'about' && <AboutView onSelectTab={handleSelectTab} />}
         {currentTab === 'admin' && <AdminView />}
