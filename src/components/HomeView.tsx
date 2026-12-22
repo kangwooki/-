@@ -454,7 +454,10 @@ export const HomeView: React.FC<HomeViewProps> = ({ onSelectTab }) => {
 
                   <div className="pt-2">
                     <button
-                      onClick={() => onSelectTab(srv.id === 'vacant-surroundings' ? 'vacant-house' : 'land-asset')}
+                      onClick={() => {
+                        if (srv.id === 'vacant-surroundings') window.location.href = '/vacant-house/';
+                        else onSelectTab('land-asset');
+                      }}
                       className="inline-flex items-center text-xs font-bold text-[#1E4334] hover:text-[#5E856F] transition-colors"
                     >
                       <span>자세히 보기</span>
@@ -534,14 +537,14 @@ export const HomeView: React.FC<HomeViewProps> = ({ onSelectTab }) => {
               </div>
 
               <div className="pt-2">
-                <button
+                <a
                   id="preview-vacant-cta-btn"
-                  onClick={() => onSelectTab('vacant-house')}
+                  href="/vacant-house/"
                   className="inline-flex items-center space-x-2 px-6 py-3 bg-[#1E4334] hover:bg-[#255240] text-[#FAF8F5] text-sm font-semibold rounded-lg shadow-sm transition-all"
                 >
                   <span>빈집 서비스 보기</span>
                   <ArrowRight className="w-4 h-4 text-[#5E856F]" />
-                </button>
+                </a>
               </div>
 
               {/* ━━━━━━━━━━━━━━━━━━━━━━

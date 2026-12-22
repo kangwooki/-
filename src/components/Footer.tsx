@@ -93,13 +93,13 @@ export const Footer: React.FC<FooterProps> = ({ onSelectTab }) => {
                 </button>
               </li>
               <li>
-                <button
-                  onClick={() => handleNav('vacant-house')}
+                <a
+                  href="/vacant-house/"
                   className="text-[#FAF8F5]/80 hover:text-white transition-colors flex items-center group"
                 >
                   <span>빈집 서비스</span>
                   <ArrowUpRight className="w-3.5 h-3.5 opacity-0 group-hover:opacity-100 transition-opacity ml-1 text-[#5E856F]" />
-                </button>
+                </a>
               </li>
               <li>
                 <button onClick={() => handleNav('news')} className="text-[#FAF8F5]/80 hover:text-white transition-colors flex items-center group">

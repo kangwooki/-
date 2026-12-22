@@ -51,6 +51,18 @@ export const Navbar: React.FC<NavbarProps> = ({ currentTab, onSelectTab }) => {
           <nav className="hidden md:flex items-center space-x-1 lg:space-x-2">
             {navItems.map((item) => {
               const isActive = currentTab === item.tab;
+              if (item.tab === 'vacant-house') {
+                return (
+                  <a
+                    key={item.tab}
+                    id={`nav-item-${item.tab}`}
+                    href="/vacant-house/"
+                    className="px-3.5 py-2 rounded-md text-[15px] font-medium transition-all relative text-[#21262B]/85 hover:text-[#1E4334] hover:bg-[#1E4334]/5"
+                  >
+                    {item.label}
+                  </a>
+                );
+              }
               return (
                 <button
                   key={item.tab}
@@ -116,6 +128,19 @@ export const Navbar: React.FC<NavbarProps> = ({ currentTab, onSelectTab }) => {
           <div className="flex flex-col space-y-1 pt-2">
             {navItems.map((item) => {
               const isActive = currentTab === item.tab;
+              if (item.tab === 'vacant-house') {
+                return (
+                  <a
+                    key={item.tab}
+                    id={`mobile-nav-${item.tab}`}
+                    href="/vacant-house/"
+                    onClick={() => setMobileMenuOpen(false)}
+                    className="w-full text-left px-4 py-3 rounded-lg text-base font-medium transition-colors text-[#21262B] hover:bg-[#1E4334]/5"
+                  >
+                    {item.label}
+                  </a>
+                );
+              }
               return (
                 <button
                   key={item.tab}
